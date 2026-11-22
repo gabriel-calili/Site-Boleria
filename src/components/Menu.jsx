@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { FiHeart, FiPlus, FiMinus, FiX, FiShoppingBag } from 'react-icons/fi';
+import { motion, useInView } from 'framer-motion';
+import { FiHeart, FiPlus, FiCheck } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
 import { getSizesForCategory, getStartingPrice, formatBRL } from '../data/pricing';
 import './Menu.css';
@@ -110,135 +110,108 @@ export const categories = [
   },
 ];
 
-function SizePickerModal({ selection, onClose }) {
-  const { addItem } = useCart();
-  const sizes = selection ? getSizesForCategory(selection.categoryId) : [];
+function FlavorCard({ flavor, categoryId, categoryTitle }) {
+  const { items, addItem } = useCart();
+  const sizes = getSizesForCategory(categoryId);
   const [selectedSizeId, setSelectedSizeId] = useState('M');
-  const [qty, setQty] = useState(1);
-
-  if (!selection) return null;
+  const [justAdded, setJustAdded] = useState(false);
 
   const activeSize = sizes.find((s) => s.id === selectedSizeId) || sizes[0];
-  const subtotal = activeSize.price * qty;
 
-  const handleConfirm = () => {
+  const inCartQty = items
+    .filter((item) => item.categoryId === categoryId && item.flavorName === flavor.name)
+    .reduce((sum, item) => sum + item.qty, 0);
+
+  const handleDirectAdd = () => {
     addItem({
-      categoryId: selection.categoryId,
-      categoryTitle: selection.categoryTitle,
-      flavorName: selection.flavor.name,
-      image: selection.flavor.image,
+      categoryId,
+      categoryTitle,
+      flavorName: flavor.name,
+      image: flavor.image,
       sizeId: activeSize.id,
-      qty,
+      qty: 1,
     });
-    onClose();
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1200);
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        className="size-modal__backdrop"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-      >
-        <motion.div
-          className="size-modal"
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: 16 }}
-          transition={{ duration: 0.22 }}
-          onClick={(e) => e.stopPropagation()}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Escolher tamanho para ${selection.flavor.name}`}
-        >
-          <button
-            type="button"
-            className="size-modal__close"
-            onClick={onClose}
-            aria-label="Fechar"
+    <motion.div
+      className="flavor-carousel__card"
+      whileHover={{ y: -5, transition: { duration: 0.2 } }}
+    >
+      <div className="flavor-carousel__img-wrap">
+        {flavor.image ? (
+          <img
+            src={flavor.image}
+            alt={`${categoryTitle} — ${flavor.name}`}
+            className="flavor-carousel__img"
+            loading="lazy"
+            style={flavor.imagePosition ? { objectPosition: flavor.imagePosition } : undefined}
+          />
+        ) : (
+          <div
+            className="flavor-carousel__img-placeholder"
+            aria-label={`Espaço reservado para foto do bolo sabor ${flavor.name}`}
+          />
+        )}
+        {inCartQty > 0 && (
+          <span
+            className="flavor-carousel__cart-pill"
+            aria-label={`${inCartQty} no carrinho`}
           >
-            <FiX size={18} />
-          </button>
+            {inCartQty} no carrinho
+          </span>
+        )}
+      </div>
 
-          <div className="size-modal__header">
-            {selection.flavor.image && (
-              <img
-                src={selection.flavor.image}
-                alt={selection.flavor.name}
-                className="size-modal__img"
-              />
-            )}
-            <div>
-              <span className="size-modal__cat">{selection.categoryTitle}</span>
-              <h4 className="size-modal__title">{selection.flavor.name}</h4>
-            </div>
-          </div>
+      <div className="flavor-carousel__card-body">
+        <h5 className="flavor-carousel__card-title">{flavor.name}</h5>
 
-          <div className="size-modal__section">
-            <span className="size-modal__label">Escolha o tamanho</span>
-            <div className="size-modal__options">
-              {sizes.map((size) => {
-                const isSelected = size.id === activeSize.id;
-                return (
-                  <button
-                    key={size.id}
-                    type="button"
-                    className={`size-modal__option ${isSelected ? 'size-modal__option--active' : ''}`}
-                    onClick={() => setSelectedSizeId(size.id)}
-                  >
-                    <div className="size-modal__option-left">
-                      <span className="size-modal__option-badge">{size.id}</span>
-                      <div>
-                        <strong className="size-modal__option-name">{size.label}</strong>
-                        <span className="size-modal__option-detail">{size.detail}</span>
-                      </div>
-                    </div>
-                    <strong className="size-modal__option-price">{formatBRL(size.price)}</strong>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="size-modal__footer">
-            <div className="size-modal__qty">
+        <div className="flavor-carousel__sizes" role="radiogroup" aria-label={`Tamanho de ${flavor.name}`}>
+          {sizes.map((size) => {
+            const isSelected = size.id === activeSize.id;
+            return (
               <button
+                key={size.id}
                 type="button"
-                className="size-modal__qty-btn"
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                aria-label="Diminuir quantidade"
+                role="radio"
+                aria-checked={isSelected}
+                title={`${size.label} (${size.detail}) — ${formatBRL(size.price)}`}
+                className={`flavor-carousel__size-pill ${isSelected ? 'flavor-carousel__size-pill--active' : ''}`}
+                onClick={() => setSelectedSizeId(size.id)}
               >
-                <FiMinus size={14} />
+                {size.id}
               </button>
-              <span className="size-modal__qty-val">{qty}</span>
-              <button
-                type="button"
-                className="size-modal__qty-btn"
-                onClick={() => setQty((q) => Math.min(50, q + 1))}
-                aria-label="Aumentar quantidade"
-              >
-                <FiPlus size={14} />
-              </button>
-            </div>
+            );
+          })}
+        </div>
 
-            <button
-              type="button"
-              className="size-modal__confirm"
-              onClick={handleConfirm}
-            >
-              <FiShoppingBag size={16} />
-              <span>Adicionar • {formatBRL(subtotal)}</span>
-            </button>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+        <span className="flavor-carousel__size-info">
+          {activeSize.label} • <strong>{formatBRL(activeSize.price)}</strong>
+        </span>
+
+        <button
+          type="button"
+          className={`flavor-carousel__add-btn ${justAdded ? 'flavor-carousel__add-btn--added' : ''}`}
+          onClick={handleDirectAdd}
+        >
+          {justAdded ? (
+            <>
+              <FiCheck size={14} /> Adicionado!
+            </>
+          ) : (
+            <>
+              <FiPlus size={14} /> Adicionar
+            </>
+          )}
+        </button>
+      </div>
+    </motion.div>
   );
 }
 
-function FlavorCarousel({ flavors, categoryId, categoryTitle, accentColor, onSelectFlavor }) {
+function FlavorCarousel({ flavors, categoryId, categoryTitle, accentColor }) {
   const scrollRef = useRef(null);
   const startingPrice = getStartingPrice(categoryId);
 
@@ -255,45 +228,19 @@ function FlavorCarousel({ flavors, categoryId, categoryTitle, accentColor, onSel
 
       <div className="flavor-carousel__track" ref={scrollRef}>
         {flavors.map((flavor) => (
-          <motion.div
+          <FlavorCard
             key={flavor.image || flavor.name}
-            className="flavor-carousel__card"
-            whileHover={{ y: -5, transition: { duration: 0.2 } }}
-          >
-            <div className="flavor-carousel__img-wrap">
-              {flavor.image ? (
-                <img
-                  src={flavor.image}
-                  alt={`${categoryTitle} — ${flavor.name}`}
-                  className="flavor-carousel__img"
-                  loading="lazy"
-                  style={flavor.imagePosition ? { objectPosition: flavor.imagePosition } : undefined}
-                />
-              ) : (
-                <div
-                  className="flavor-carousel__img-placeholder"
-                  aria-label={`Espaço reservado para foto do bolo sabor ${flavor.name}`}
-                />
-              )}
-            </div>
-            <div className="flavor-carousel__card-body">
-              <h5 className="flavor-carousel__card-title">{flavor.name}</h5>
-              <button
-                type="button"
-                className="flavor-carousel__add-btn"
-                onClick={() => onSelectFlavor({ categoryId, categoryTitle, flavor })}
-              >
-                <FiPlus size={14} /> Adicionar
-              </button>
-            </div>
-          </motion.div>
+            flavor={flavor}
+            categoryId={categoryId}
+            categoryTitle={categoryTitle}
+          />
         ))}
       </div>
     </div>
   );
 }
 
-function CategoryBlock({ cat, index, onSelectFlavor }) {
+function CategoryBlock({ cat, index }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
   const isEven = index % 2 === 0;
@@ -353,7 +300,6 @@ function CategoryBlock({ cat, index, onSelectFlavor }) {
         categoryId={cat.id}
         categoryTitle={cat.title}
         accentColor={cat.accent}
-        onSelectFlavor={onSelectFlavor}
       />
     </div>
   );
@@ -362,7 +308,6 @@ function CategoryBlock({ cat, index, onSelectFlavor }) {
 export default function Menu() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
-  const [activeSelection, setActiveSelection] = useState(null);
 
   return (
     <section id="cardapio" className="menu section-padding">
@@ -395,32 +340,18 @@ export default function Menu() {
             animate={inView ? { opacity: 1 } : {}}
             transition={{ delay: 0.35, duration: 0.7 }}
           >
-            Todos os nossos produtos são feitos sob encomenda com ingredientes frescos e muito amor. Escolha seus sabores e tamanhos favoritos para montar seu pedido!
+            Todos os nossos produtos são feitos sob encomenda com ingredientes frescos e muito amor. Escolha o tamanho e adicione direto ao carrinho!
           </motion.p>
         </div>
 
         {/* ── Categories ── */}
         <div className="menu__categories">
           {categories.map((cat, i) => (
-            <CategoryBlock
-              key={cat.id}
-              cat={cat}
-              index={i}
-              onSelectFlavor={setActiveSelection}
-            />
+            <CategoryBlock key={cat.id} cat={cat} index={i} />
           ))}
         </div>
 
       </div>
-
-      {/* ── Size & Qty Picker Modal ── */}
-      {activeSelection && (
-        <SizePickerModal
-          key={`${activeSelection.categoryId}-${activeSelection.flavor.image || activeSelection.flavor.name}`}
-          selection={activeSelection}
-          onClose={() => setActiveSelection(null)}
-        />
-      )}
     </section>
   );
 }
