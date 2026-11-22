@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX, FiShoppingBag } from 'react-icons/fi';
+import { useCart } from '../context/CartContext';
 import './Navbar.css';
 
 const navLinks = [
   { label: 'INÍCIO', href: '#hero' },
   { label: 'SOBRE', href: '#sobre' },
   { label: 'CARDÁPIO', href: '#cardapio' },
+  { label: 'ENCOMENDAS', href: '#encomendas' },
   { label: 'CONTATO', href: '#contato' },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { totalItems, openDrawer } = useCart();
 
   return (
     <motion.nav
@@ -41,14 +44,29 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Hamburger */}
-        <button
-          className="navbar__hamburger"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Menu"
-        >
-          {menuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
-        </button>
+        {/* Cart button & Hamburger */}
+        <div className="navbar__actions">
+          <button
+            type="button"
+            className="navbar__cart-btn"
+            onClick={openDrawer}
+            aria-label={`Abrir carrinho (${totalItems} ${totalItems === 1 ? 'item' : 'itens'})`}
+          >
+            <FiShoppingBag size={18} />
+            <span className="navbar__cart-label">Carrinho</span>
+            {totalItems > 0 && (
+              <span className="navbar__cart-badge">{totalItems}</span>
+            )}
+          </button>
+
+          <button
+            className="navbar__hamburger"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Menu"
+          >
+            {menuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

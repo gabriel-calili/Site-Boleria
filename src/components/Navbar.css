@@ -114,6 +114,60 @@
   color: var(--marrom-escuro);
 }
 
+/* ── Actions (Cart + Hamburger) ── */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.navbar__cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--creme);
+  color: var(--marrom-escuro);
+  border: 1.5px solid var(--rosa-pastel);
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.navbar__cart-btn:hover {
+  background: var(--rosa-antigo);
+  color: var(--branco);
+  border-color: var(--rosa-antigo);
+}
+
+.navbar__cart-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: var(--rosa-antigo);
+  color: var(--branco);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.22s, color 0.22s;
+}
+
+.navbar__cart-btn:hover .navbar__cart-badge {
+  background: var(--branco);
+  color: var(--rosa-antigo);
+}
+
 /* ── Hamburger ── */
 .navbar__hamburger {
   display: none;
@@ -121,7 +175,6 @@
   border: none;
   cursor: pointer;
   color: var(--marrom-cafe);
-  margin-left: auto;
   padding: 4px;
 }
 
@@ -172,5 +225,14 @@
   }
   .navbar__hamburger {
     display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__cart-label {
+    display: none;
+  }
+  .navbar__cart-btn {
+    padding: 8px 12px;
   }
 }
