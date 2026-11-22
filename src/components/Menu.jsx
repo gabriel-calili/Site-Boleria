@@ -22,6 +22,7 @@ export const categories = [
       { name: 'Cenoura com calda de chocolate', image: '/menu/pool-cenoura.jpg' },
       { name: 'Cenoura com calda de chocolate', image: '/menu/pool-cenoura-redondo.jpg' },
       { name: 'Abacaxi com doce de leite', image: '/menu/pool-abacaxi-doce-de-leite.jpg' },
+      { name: 'Pão de mel', image: '/menu/pool-pao-de-mel.jpg' },
     ],
   },
   {
