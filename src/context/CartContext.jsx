@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
-import { getSizesForCategory } from '../data/pricing';
+import { getSizesForFlavor } from '../data/pricing';
 
 const CartContext = createContext(null);
 
@@ -16,7 +16,7 @@ export function CartProvider({ children }) {
   }, []);
 
   const addItem = useCallback(({ categoryId, categoryTitle, flavorName, image, sizeId, qty = 1 }) => {
-    const sizes = getSizesForCategory(categoryId);
+    const sizes = getSizesForFlavor(categoryId, flavorName);
     const size = sizes.find((s) => s.id === sizeId) || sizes[0];
     const key = `${categoryId}::${flavorName}::${size.id}`;
 

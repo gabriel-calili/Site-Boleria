@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { FiHeart, FiPlus, FiCheck } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
-import { getSizesForCategory, getStartingPrice, formatBRL } from '../data/pricing';
+import { getSizesForFlavor, getStartingPriceForCategory, formatBRL } from '../data/pricing';
 import './Menu.css';
 
 /* ── Dados do cardápio ── */
@@ -112,8 +112,8 @@ export const categories = [
 
 function FlavorCard({ flavor, categoryId, categoryTitle }) {
   const { items, addItem } = useCart();
-  const sizes = getSizesForCategory(categoryId);
-  const [selectedSizeId, setSelectedSizeId] = useState('M');
+  const sizes = getSizesForFlavor(categoryId, flavor.name);
+  const [selectedSizeId, setSelectedSizeId] = useState(sizes[0]?.id || 'M');
   const [justAdded, setJustAdded] = useState(false);
 
   const activeSize = sizes.find((s) => s.id === selectedSizeId) || sizes[0];
@@ -213,7 +213,7 @@ function FlavorCard({ flavor, categoryId, categoryTitle }) {
 
 function FlavorCarousel({ flavors, categoryId, categoryTitle, accentColor }) {
   const scrollRef = useRef(null);
-  const startingPrice = getStartingPrice(categoryId);
+  const startingPrice = getStartingPriceForCategory(categoryId, flavors);
 
   return (
     <div className="flavor-carousel">

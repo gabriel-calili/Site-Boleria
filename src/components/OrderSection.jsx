@@ -13,7 +13,7 @@ import {
 } from 'react-icons/fi';
 import { categories } from './Menu';
 import { useCart } from '../context/CartContext';
-import { getSizesForCategory, formatBRL } from '../data/pricing';
+import { getSizesForFlavor, formatBRL } from '../data/pricing';
 import './OrderSection.css';
 
 const WHATSAPP_NUMBER = '553196275970';
@@ -69,8 +69,8 @@ export default function OrderSection() {
 
   const selectedProduct = productLookup[builder.productId] || null;
   const availableSizes = selectedProduct
-    ? getSizesForCategory(selectedProduct.categoryId)
-    : getSizesForCategory('simples');
+    ? getSizesForFlavor(selectedProduct.categoryId, selectedProduct.flavorName)
+    : getSizesForFlavor('simples', 'Laranja');
   const activeSize =
     availableSizes.find((s) => s.id === builder.sizeId) || availableSizes[0];
   const builderSubtotal = activeSize ? activeSize.price * builder.qty : 0;
@@ -177,9 +177,20 @@ export default function OrderSection() {
                   id="order-product"
                   className="order__input order__select"
                   value={builder.productId}
-                  onChange={(e) =>
-                    setBuilder((prev) => ({ ...prev, productId: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    const nextId = e.target.value;
+                    const nextProduct = productLookup[nextId];
+                    const nextSizes = nextProduct
+                      ? getSizesForFlavor(nextProduct.categoryId, nextProduct.flavorName)
+                      : availableSizes;
+                    setBuilder((prev) => ({
+                      ...prev,
+                      productId: nextId,
+                      sizeId: nextSizes.some((s) => s.id === prev.sizeId)
+                        ? prev.sizeId
+                        : nextSizes[0]?.id || 'M',
+                    }));
+                  }}
                 >
                   {categories.map((cat) => {
                     const label = cat.subtitle ? `${cat.title} (${cat.subtitle})` : cat.title;
@@ -437,27 +448,20 @@ export default function OrderSection() {
             </div>
 
             <div className="order__info-card">
-              <h3 className="order__info-title">Guia de Tamanhos</h3>
+              <h3 className="order__info-title">Tamanhos Disponíveis</h3>
               <ul className="order__size-guide">
-                <li>
-                  <span className="order__size-guide-tag">P</span>
-                  <div>
-                    <strong>Pequeno (18 cm)</strong>
-                    <span>Ideal para reuniões íntimas • ~10 fatias</span>
-                  </div>
-                </li>
                 <li>
                   <span className="order__size-guide-tag">M</span>
                   <div>
-                    <strong>Médio (22 cm)</strong>
-                    <span>Nosso tamanho mais pedido • ~16 fatias</span>
+                    <strong>Médio (Tamanho M)</strong>
+                    <span>Disponível em todos os sabores (Fitness exclusivamente no tamanho M)</span>
                   </div>
                 </li>
                 <li>
                   <span className="order__size-guide-tag">G</span>
                   <div>
-                    <strong>Grande (26 cm)</strong>
-                    <span>Perfeito para comemorações • ~24 fatias</span>
+                    <strong>Grande (Tamanho G)</strong>
+                    <span>Ideal para reuniões e comemorações em família</span>
                   </div>
                 </li>
               </ul>
