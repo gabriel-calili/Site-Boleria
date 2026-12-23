@@ -72,6 +72,7 @@ export const categories = [
       { name: 'Fubá com calda de goiabada', image: '/menu/broa-fuba-goiabada.jpg' },
       { name: 'Arroz', image: '/menu/broa-arroz.jpg' },
       { name: 'Caçarola', image: '/menu/broa-cacarola.jpg' },
+      { name: 'Broa sem goiabada (com ou sem erva doce)', image: '/menu/broa-sem-goiabada.jpg' },
     ],
   },
   {

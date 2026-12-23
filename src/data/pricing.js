@@ -53,7 +53,7 @@ export const FLAVOR_PRICES = {
   'broas::Fubá com calda de goiabada': { M: 35, G: 65 },
   'broas::Arroz': { M: 30, G: 60 },
   'broas::Caçarola': { M: 35, G: 70 },
-  'broas::Fubá sem calda (com ou sem erva doce)': { M: 30, G: 55 },
+  'broas::Broa sem goiabada (com ou sem erva doce)': { M: 30, G: 55 },
 
   /* ── Sobremesas ── */
   'sobremesas::Ninho com morango e chocolate': { M: 90, G: 120 },
