@@ -34,7 +34,7 @@ export const FLAVOR_PRICES = {
   'vulcao::Prestígio': { M: 50, G: 80 },
   'vulcao::2 Amores': { M: 40, G: 65 },
   'vulcao::Paçoca': { M: 40, G: 65 },
-  'vulcao::Nuvem': { M: 50, G: 90 },
+  'vulcao::Nuvem': { M: 50, G: 95 },
 
   /* ── Pool Cakes ── */
   'pool-cakes::Chocolate': { M: 40, G: 65 },
