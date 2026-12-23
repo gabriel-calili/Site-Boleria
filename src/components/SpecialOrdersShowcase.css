@@ -1,0 +1,248 @@
+/* ── SPECIAL ORDERS SHOWCASE ── */
+.showcase {
+  background: var(--branco);
+  position: relative;
+}
+
+.showcase__title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--marrom-escuro);
+  line-height: 1.15;
+}
+
+.showcase__availability {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 16px;
+  border-radius: 50px;
+  background: var(--rosa-claro);
+  color: var(--marrom-escuro);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.showcase__subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--marrom-cafe);
+  opacity: 0.8;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Carousel container */
+.showcase__carousel {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--creme);
+  border: 1px solid var(--rosa-pastel);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.showcase__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--branco);
+  border-radius: 18px;
+  border: 1px solid rgba(244, 198, 200, 0.7);
+  padding: 16px;
+  min-height: 520px;
+}
+
+.showcase__frame {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Full uncropped image */
+.showcase__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+.showcase__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--rosa-pastel);
+  color: var(--marrom-escuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.22s ease;
+}
+
+.showcase__arrow:hover {
+  background: var(--rosa-antigo);
+  color: var(--branco);
+  border-color: var(--rosa-antigo);
+}
+
+.showcase__arrow--left {
+  left: 14px;
+}
+
+.showcase__arrow--right {
+  right: 14px;
+}
+
+.showcase__caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.showcase__caption {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--marrom-escuro);
+}
+
+.showcase__counter {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rosa-antigo);
+  background: var(--branco);
+  border: 1px solid var(--rosa-pastel);
+  padding: 4px 12px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+/* Thumbnails */
+.showcase__thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.showcase__thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  background: var(--branco);
+  padding: 3px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+.showcase__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.showcase__thumb:hover {
+  opacity: 0.9;
+}
+
+.showcase__thumb--active {
+  opacity: 1;
+  border-color: var(--rosa-antigo);
+  box-shadow: 0 4px 12px rgba(217, 122, 131, 0.28);
+}
+
+.showcase__cta-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.showcase__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 50px;
+  background: #25D366;
+  color: var(--branco);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.94rem;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.32);
+  transition: all 0.25s ease;
+}
+
+.showcase__cta:hover {
+  background: #20b858;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .showcase__title {
+    font-size: 1.9rem;
+  }
+
+  .showcase__carousel {
+    padding: 14px;
+  }
+
+  .showcase__stage {
+    min-height: 360px;
+    padding: 10px;
+  }
+
+  .showcase__frame {
+    height: 340px;
+  }
+
+  .showcase__arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .showcase__arrow--left {
+    left: 8px;
+  }
+
+  .showcase__arrow--right {
+    right: 8px;
+  }
+
+  .showcase__caption-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .showcase__thumb {
+    width: 62px;
+    height: 62px;
+  }
+}

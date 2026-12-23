@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'INÍCIO', href: '#hero' },
   { label: 'SOBRE', href: '#sobre' },
   { label: 'CARDÁPIO', href: '#cardapio' },
-  { label: 'ENCOMENDAS', href: '#encomendas' },
+  { label: 'ENCOMENDAS', href: '#encomendas-especiais' },
   { label: 'CONTATO', href: '#contato' },
 ];
 
