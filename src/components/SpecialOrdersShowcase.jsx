@@ -60,7 +60,6 @@ export default function SpecialOrdersShowcase() {
           <p className="showcase__body">
             Para alegrar o seu aniversário, fazemos bolos personalizados com toda a qualidade que você merece!
           </p>
-          <span className="showcase__availability">(verificar disponibilidade)</span>
 
           <div className="showcase__actions">
             <a
