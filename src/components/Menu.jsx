@@ -56,6 +56,7 @@ export const categories = [
       { name: '2 Amores', image: '/menu/vulcao-2-amores.jpg' },
       { name: 'Paçoca', image: '/menu/vulcao-pacoca.jpg' },
       { name: 'Cenoura com calda de chocolate', image: '/menu/vulcao-cenoura-chocolate.jpg' },
+      { name: 'Nuvem', image: '/menu/vulcao-nuvem.jpg' },
     ],
   },
   {
