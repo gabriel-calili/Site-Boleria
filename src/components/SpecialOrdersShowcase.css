@@ -8,7 +8,7 @@
   max-width: 1000px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr minmax(260px, 340px);
+  grid-template-columns: 1fr minmax(260px, 425px);
   gap: 48px;
   align-items: center;
 }
@@ -103,7 +103,7 @@
 
 .showcase__frame {
   width: 100%;
-  height: 380px;
+  aspect-ratio: 3 / 4;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
@@ -114,11 +114,11 @@
   justify-content: center;
 }
 
-/* Never crop the photos */
+/* Photos fill 100% of the frame (frame matches the photos' 3:4 ratio) */
 .showcase__img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
@@ -162,11 +162,7 @@
   }
 
   .showcase__carousel {
-    max-width: 320px;
+    max-width: 400px;
     margin: 0 auto;
-  }
-
-  .showcase__frame {
-    height: 340px;
   }
 }
